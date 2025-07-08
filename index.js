@@ -18,9 +18,6 @@ app.listen(port, () => {
   console.log("Server is running on port", port);
 });
 
-// Food_Tracker
-// eNnS8MOKVniXcxrc
-
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.gi7ojox.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
@@ -86,7 +83,7 @@ async function run() {
       res.send(result);
     });
 
-    app.patch("/users",async (req, res) => {
+    app.patch("/users", async (req, res) => {
       const { email, lastSignInTime } = req.body;
       const filter = { email: email };
       const updateDoc = {
