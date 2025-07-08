@@ -117,7 +117,6 @@ async function run() {
       if (Food?.email !== req?.decode?.email) {
         return res.status(403).send({ massage: "Forbidden Access" });
       }
-      console.log(Food);
       const result = await FoodCollection.insertOne(Food);
       res.send(result);
     });
