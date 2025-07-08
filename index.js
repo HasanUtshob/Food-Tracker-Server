@@ -82,7 +82,7 @@ async function run() {
       const result = await UserCollection.find(query).toArray();
       res.send(result);
     });
-
+    // last signin time saved
     app.patch("/users", async (req, res) => {
       const { email, lastSignInTime } = req.body;
       const filter = { email: email };
