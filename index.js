@@ -4,7 +4,8 @@ const app = express();
 require("dotenv").config();
 const port = process.env.PORT || 3000;
 const admin = require("firebase-admin");
-const serviceAccount = require("./service-key.json");
+const decoded = Buffer.from(process.env.FB_SERVICE, "base64").toString("utf8");
+const serviceAccount = JSON.parse(decoded);
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 app.use(cors());
@@ -58,11 +59,8 @@ async function run() {
     // await client.connect();
     // Send a ping to confirm a successful connection
 
-    app.post("/users", veryfyFBToken, async (req, res) => {
+    app.post("/users", async (req, res) => {
       const body = req.body;
-      if (body.email !== req?.decode?.email) {
-        return res.status(403).send({ massage: "Forbidden Access" });
-      }
       const result = await UserCollection.insertOne(body);
       res.send(result);
     });
